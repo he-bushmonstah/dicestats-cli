@@ -98,6 +98,16 @@ class CliTest(unittest.TestCase):
         self.assertEqual(payload["spec"], "2d6")
         self.assertEqual(payload["rolls"], 50)
 
+    def test_width_is_clamped(self):
+        code, out = self.run_cli(["1d2", "--rolls", "10", "--seed", "2", "--width", "1"])
+        self.assertEqual(code, 0)
+        self.assertIn("1d2", out)
+
+    def test_bad_expression_exits_two(self):
+        with self.assertRaises(SystemExit) as caught:
+            main(["3x6", "--rolls", "5"])
+        self.assertEqual(caught.exception.code, 2)
+
 
 if __name__ == "__main__":
     unittest.main()
